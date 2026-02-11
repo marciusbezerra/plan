@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejador Diário - Arrastar e Soltar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Tarefas Disponíveis</h2>
+            <button id="pasteFromClipboard" class="add-task-btn">+ Colar Tarefas</button>
+            <button id="addTaskBtn" class="add-task-btn">+ Nova Tarefa</button>
+            <div id="taskList" class="task-list"></div>
+        </div>
+
+        <div class="planner">
+            <div class="header">
+                <h1>Planejador do Dia</h1>
+                <div class="controls">
+                    <label>Hora de Início: <input type="time" id="startTime" value="08:00"></label>
+                    <label>Descanso entre tarefas: <input type="number" id="breakTime" value="5" min="0" max="30">
+                        min</label>
+                    <button id="clearDay" class="clear-btn">Limpar Dia</button>
+                </div>
+            </div>
+
+            <div class="day-summary">
+                <div class="summary-item">
+                    <span class="label">Início:</span>
+                    <span id="dayStart">--:--</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Término:</span>
+                    <span id="dayEnd">--:--</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Total de tarefas:</span>
+                    <span id="taskCount">0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Tempo total:</span>
+                    <span id="totalTime">0h 0min</span>
+                </div>
+            </div>
+
+            <div id="timeline" class="timeline"></div>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar/editar tarefa -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Nova Tarefa</h2>
+            <form id="taskForm">
+                <label>Descrição da Tarefa:</label>
+                <input type="text" id="taskDescription" required>
+
+                <label>Duração (minutos):</label>
+                <input type="number" id="taskDuration" value="30" min="5" max="480" required>
+
+                <label>Cor:</label>
+                <input type="color" id="taskColor" value="#4A90E2">
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Salvar</button>
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
