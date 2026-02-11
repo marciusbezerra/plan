@@ -2,6 +2,8 @@
 
 ![Project Banner](readme.png)
 
+https://marciusbezerra.github.io/plan/
+
 ## About
 
 This is a small web project that demonstrates a simple static site with optional Python server support. It includes an HTML entry point, client-side JavaScript, and styles to build or prototype a single-page layout.
